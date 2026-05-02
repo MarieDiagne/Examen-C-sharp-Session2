@@ -1,0 +1,61 @@
+@model SENTECH.GRH.Web.ViewModels.EmployeViewModel
+
+@{
+    ViewData["Title"] = "Détails Employé";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white d-flex justify-content-between">
+                    <h4><i class="fas fa-user"></i> @Model.Prenom @Model.Nom</h4>
+                    <span class="badge badge-light align-self-center">@Model.Matricule</span>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Email :</strong> @Model.Email</p>
+                            <p><strong>Date de naissance :</strong> @Model.DateNaissance.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Genre :</strong> @(Model.Genre == "M" ? "Masculin" : "Féminin")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Département :</strong> @Model.DepartementNom</p>
+                            <p>
+                                <strong>Statut contrat :</strong>
+                                @switch (Model.TypeContratActif?.ToString() ?? "SansContrat")
+                                {
+                                    case "CDI":
+                                        <span class="badge badge-success">CDI</span>
+                                        break;
+                                    case "CDD":
+                                        <span class="badge badge-warning">CDD</span>
+                                        break;
+                                    case "Stage":
+                                        <span class="badge badge-info">Stage</span>
+                                        break;
+                                    default:
+                                        <span class="badge badge-danger">Sans contrat</span>
+                                        break;
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                        <a asp-action="AjouterContrat" asp-route-id="@Model.Id" class="btn btn-success">
+                            <i class="fas fa-file-contract"></i> Ajouter Contrat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
