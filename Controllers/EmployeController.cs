@@ -24,25 +24,25 @@ namespace SENTECH.GRH.Web.Controllers
             _context = context;
         }
 
-        // GET: Employe
+        
         public async Task<IActionResult> Index(string searchNom, string searchMatricule, int page = 1)
         {
             var result = await _employeService.GetAllAsync();
             var employes = result.Data.ToList();
 
-            // Filtres
+            
             if (!string.IsNullOrEmpty(searchNom))
                 employes = employes.Where(e => e.Nom.Contains(searchNom, System.StringComparison.OrdinalIgnoreCase)).ToList();
 
             if (!string.IsNullOrEmpty(searchMatricule))
                 employes = employes.Where(e => e.Matricule.Contains(searchMatricule, System.StringComparison.OrdinalIgnoreCase)).ToList();
 
-            // Pagination
+            
             var totalItems = employes.Count;
             var totalPages = (int)System.Math.Ceiling(totalItems / (double)PageSize);
             var items = employes.Skip((page - 1) * PageSize).Take(PageSize).ToList();
 
-            // Mapping vers ViewModel
+            
             var viewModels = items.Select(e =>
             {
                 var contratActif = e.Contrats?.FirstOrDefault(c => c.DateFin == null || c.DateFin >= System.DateTime.Today);
@@ -57,14 +57,14 @@ namespace SENTECH.GRH.Web.Controllers
             return View(viewModels);
         }
 
-        // GET: Employe/Create
+        
         public async Task<IActionResult> Create()
         {
             ViewBag.Departements = new SelectList(await _context.Departements.ToListAsync(), "Id", "Nom");
             return View(new EmployeViewModel());
         }
 
-        // POST: Employe/Create
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EmployeViewModel vm)
@@ -87,7 +87,7 @@ namespace SENTECH.GRH.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Employe/Edit/5
+      
         public async Task<IActionResult> Edit(int id)
         {
             var result = await _employeService.GetByIdAsync(id);
@@ -97,7 +97,7 @@ namespace SENTECH.GRH.Web.Controllers
             return View(EmployeViewModel.FromEntity(result.Data));
         }
 
-        // POST: Employe/Edit/5
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, EmployeViewModel vm)
@@ -122,7 +122,7 @@ namespace SENTECH.GRH.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Employe/Details/5
+        
         public async Task<IActionResult> Details(int id)
         {
             var result = await _employeService.GetByIdAsync(id);
@@ -132,7 +132,6 @@ namespace SENTECH.GRH.Web.Controllers
             return View(EmployeViewModel.FromEntity(result.Data, contratActif));
         }
 
-        // GET: Employe/Delete/5
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _employeService.GetByIdAsync(id);
@@ -140,7 +139,7 @@ namespace SENTECH.GRH.Web.Controllers
             return View(EmployeViewModel.FromEntity(result.Data));
         }
 
-        // POST: Employe/Delete/5
+        
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -156,7 +155,7 @@ namespace SENTECH.GRH.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Employe/AjouterContrat/5
+        
         public async Task<IActionResult> AjouterContrat(int id)
         {
             var result = await _employeService.GetByIdAsync(id);
@@ -167,7 +166,6 @@ namespace SENTECH.GRH.Web.Controllers
             return View(new ContratViewModel { EmployeId = id });
         }
 
-        // POST: Employe/AjouterContrat/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AjouterContrat(ContratViewModel vm)
